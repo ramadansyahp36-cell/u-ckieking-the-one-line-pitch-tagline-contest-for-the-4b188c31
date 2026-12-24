@@ -18,6 +18,9 @@ NEEDLES = ['bounty', 'leaderboard']
 def check(line):
     assert 1 <= len(line) <= MAX_CHARS, f"line is {len(line)} chars, gate is {MAX_CHARS}"
     assert line == line.strip(), "no leading/trailing whitespace"
+    assert "\n" not in line, "tagline must stay on one line"
+    assert len(line.split()) >= 5, "tagline is too short to pitch anything"
+    assert "  " not in line, "no double spaces in the tagline"
     for needle in NEEDLES:
         assert needle in line, f"missing required detail: {needle}"
 
